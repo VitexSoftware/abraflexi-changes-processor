@@ -27,6 +27,8 @@ if (strstr(\Ease\Shared::cfg('DB_CONNECTION'), 'sqlite')) {
 }
 $engine = new \Ease\SQL\Engine(null, $sqlOptions);
 $cfg = [
+    // migrations create signed foreign keys; keep primary keys signed for MySQL
+    'feature_flags' => ['unsigned_primary_keys' => false],
     'paths' => [
         'migrations' => [$prefix . 'migrations'],
         'seeds' => [$prefix . 'seeds/']
