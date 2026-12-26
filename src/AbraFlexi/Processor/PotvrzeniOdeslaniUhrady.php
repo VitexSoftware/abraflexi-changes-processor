@@ -88,6 +88,6 @@ class PotvrzeniOdeslaniUhrady extends Mailer
             _('Confirmation of sending of invoice %s payment'),
             $invoice->getDataValue('cisDosle')
         ), $body);
-        $this->setMailHeaders(['Cc' => \Ease\Functions::cfg('SEND_INFO_TO')]);
+        $this->setMailHeaders(['Cc' => \Ease\Shared::cfg('SEND_INFO_TO')]);
     }
 }

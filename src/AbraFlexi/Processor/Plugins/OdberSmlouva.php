@@ -9,5 +9,5 @@ namespace AbraFlexi\Processor\Plugins;
  */
 class OdberSmlouva extends \AbraFlexi\Processor\Plugin
 {
-    public $evidence = 'smlouva';
+    public ?string $evidence = 'smlouva';
 }

@@ -93,6 +93,6 @@ class PotvrzeniPrijetiFaktury extends Mailer
             ),
             $body
         );
-        $this->setMailHeaders(['Cc' => \Ease\Functions::cfg('SEND_INFO_TO')]);
+        $this->setMailHeaders(['Cc' => \Ease\Shared::cfg('SEND_INFO_TO')]);
     }
 }

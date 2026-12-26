@@ -1,3 +1,13 @@
+abraflexi-changes-processor (0.2.0) unstable; urgency=medium
+
+  * Static Debian autoloader with the correct AbraFlexi\Processor\ namespace
+  * Drop dependency on the unpackaged rogervila/array-diff-multidimensional
+  * Use DB_CONNECTION instead of the never configured DB_TYPE
+  * Do not print configuration with database password during installation
+  * Build for Debian trixie and forky
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Sat, 26 Dec 2026 20:45:00 +0100
+
 abraflexi-changes-processor (0.1.0) UNRELEASED; urgency=low
 
   [ Vítězslav Dvořák ]

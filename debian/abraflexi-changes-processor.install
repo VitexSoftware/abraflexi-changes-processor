@@ -1,7 +1,6 @@
 #src/favicon.ico                          usr/share/abraflexi-changes-processor
 db/migrations/*				  usr/lib/abraflexi-changes-processor/db/migrations
 db/seeds/*				  usr/lib/abraflexi-changes-processor/db/seeds
-debian/conf/composer.json                 usr/lib/abraflexi-changes-processor
 debian/phinx-adapter.php		  usr/lib/abraflexi-changes-processor
 debian/conf/abraflexi-changes-processor.conf    etc/apache2/conf-available
 debian/conf/abraflexi-changes-processor.service etc/avahi/services

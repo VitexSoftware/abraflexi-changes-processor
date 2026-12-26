@@ -15,11 +15,11 @@ require_once __DIR__ . '/../vendor/autoload.php';
 \Ease\Shared::init(['DB_CONNECTION', 'DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD'], '../.env');
 
 $hooker = new ChangesApi();
-if (\Ease\Functions::cfg('APP_DEBUG')) {
+if (\Ease\Shared::cfg('APP_DEBUG')) {
     $hooker->logBanner(\Ease\Shared::appName());
 }
 
-if (\Ease\Functions::cfg('PROCESSING_ENABLED') == 'True') {
+if (\Ease\Shared::cfg('PROCESSING_ENABLED') == 'True') {
     $lockerPid = $hooker->locked();
     if ($lockerPid == 0) {
         $hooker->lock();

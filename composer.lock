@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c279d5503000d25f334841b37186dccc",
+    "content-hash": "2daa46ee3181fde4d2340fd209c542ac",
     "packages": [
         {
             "name": "mevdschee/php-crud-api",
@@ -733,50 +733,6 @@
                 "source": "https://github.com/php-fig/http-server-middleware"
             },
             "time": "2023-09-22T11:17:21+00:00"
-        },
-        {
-            "name": "rogervila/array-diff-multidimensional",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/rogervila/array-diff-multidimensional.git",
-                "reference": "b41499ca3fa721eb10eec3f1a81c7942f378eb84"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/rogervila/array-diff-multidimensional/zipball/b41499ca3fa721eb10eec3f1a81c7942f378eb84",
-                "reference": "b41499ca3fa721eb10eec3f1a81c7942f378eb84",
-                "shasum": ""
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^4.8 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.0 || ^11.0"
-            },
-            "default-branch": true,
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "src/helpers.php"
-                ],
-                "psr-4": {
-                    "Rogervila\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Roger Vilà",
-                    "email": "rogervila@me.com"
-                }
-            ],
-            "description": "Compare the difference between two multidimensional arrays",
-            "support": {
-                "issues": "https://github.com/rogervila/array-diff-multidimensional/issues",
-                "source": "https://github.com/rogervila/array-diff-multidimensional/tree/master"
-            },
-            "time": "2025-11-21T10:52:48+00:00"
         },
         {
             "name": "spojenet/flexibee",
@@ -4700,5 +4656,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.6.0"
 }

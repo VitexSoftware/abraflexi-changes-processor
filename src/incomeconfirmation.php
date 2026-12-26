@@ -14,15 +14,15 @@ const APP_NAME = 'AbraFlexiIncomeConfirm';
 require_once __DIR__ . '/../vendor/autoload.php';
 
 \Ease\Shared::init(['ABRAFLEXI_URL', 'ABRAFLEXI_LOGIN', 'ABRAFLEXI_PASSWORD', 'ABRAFLEXI_COMPANY',
-    'EASE_LOGGER', 'SUBJECT', 'DB_TYPE', 'DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD'], '../.env');
+    'EASE_LOGGER', 'SUBJECT', 'DB_CONNECTION', 'DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD'], '../.env');
 
 if ($argc > 1) {
     $docId = $argv[1];
 } else {
-    $docId = \Ease\Functions::cfg('DOCUMENTID');
+    $docId = \Ease\Shared::cfg('DOCUMENTID');
 }
 
-$subject = \Ease\Functions::cfg('SUBJECT');
+$subject = \Ease\Shared::cfg('SUBJECT');
 
 try {
     switch ($subject) {

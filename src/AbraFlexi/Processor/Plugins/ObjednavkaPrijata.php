@@ -9,7 +9,7 @@ namespace AbraFlexi\Processor\Plugins;
  */
 class ObjednavkaPrijata extends \AbraFlexi\Processor\Plugin
 {
-    public $evidence = 'objednavka-prijata';
+    public ?string $evidence = 'objednavka-prijata';
 
     /**
      * Invoice was created

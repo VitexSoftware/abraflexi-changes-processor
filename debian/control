@@ -2,13 +2,13 @@ Source: abraflexi-changes-processor
 Section: unknown
 Priority: optional
 Maintainer: Vítězslav Dvořák <info@vitexsoftware.cz>
-Build-Depends: debhelper-compat (= 12)
+Build-Depends: debhelper-compat (= 13), pkg-php-tools
 Standards-Version: 4.5.0
 Homepage: https://github.com/VitexSoftware/abraflexi-changes-processor
 
 Package: abraflexi-changes-processor
 Multi-Arch: foreign
-Depends: ${misc:Depends}, php-spojenet-abraflexi, php-cli, locales-all, php-vitexsoftware-ease-fluentpdo, abraflexi-changes-processor-sqlite|abraflexi-changes-processor-mysql|abraflexi-changes-processor-pgsql, libjs-jquery-datatables, php-vitexsoftware-abraflexi-bricks
+Depends: ${misc:Depends}, php-spojenet-abraflexi, php-cli, locales-all, php-vitexsoftware-ease-fluentpdo, php-vitexsoftware-ease-core, php-vitexsoftware-ease-html, abraflexi-changes-processor-sqlite|abraflexi-changes-processor-mysql|abraflexi-changes-processor-pgsql, libjs-jquery-datatables, php-vitexsoftware-abraflexi-bricks
 Suggests: abraflexi-server,abraflexi-client-config, abraflexi-digest, abraflexi-matcher, abraflexi-reminder, abraflexi-contract-invoices, abraflexi-mailer, abraflexi-email-importer
 Recommends: sensible-utils
 Pre-Depends: php-cakephp-phinx, dbconfig-common

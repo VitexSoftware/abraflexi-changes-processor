@@ -13,25 +13,25 @@ const APP_NAME = 'AbraFlexiIncomeConfirm';
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-\Ease\Shared::init(['DB_TYPE','DB_HOST','DB_PORT','DB_DATABASE','DB_USERNAME','DB_PASSWORD'], '../.env');
+\Ease\Shared::init(['DB_CONNECTION','DB_HOST','DB_PORT','DB_DATABASE','DB_USERNAME','DB_PASSWORD'], '../.env');
 
 if ($argv > 2) {
     if (array_key_exists(1, $argv)) {
         $uri = $argv[1];
     } else {
-        $uri = \Ease\Functions::cfg('URI');
+        $uri = \Ease\Shared::cfg('URI');
     }
 
     if (array_key_exists(2, $argv)) {
         $meta = $argv[2];
     } else {
-        $meta = \Ease\Functions::cfg('META');
+        $meta = \Ease\Shared::cfg('META');
     }
 
     if (array_key_exists(3, $argv)) {
         $after = $argv[3];
     } else {
-        $after = \Ease\Functions::cfg('AFTER');
+        $after = \Ease\Shared::cfg('AFTER');
     }
 
     $metaData = ['uri' => $uri, 'meta' => $meta];

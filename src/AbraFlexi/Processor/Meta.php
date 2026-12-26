@@ -20,7 +20,7 @@ class Meta extends Engine
      * We work with table meta
      * @var string
      */
-    public $myTable = 'meta';
+    public string $myTable = 'meta';
 
     /**
      * Webhook Processor lockfile
@@ -190,7 +190,7 @@ class Meta extends Engine
             'ABRAFLEXI_COMPANY' => $meta['company'],
             'EASE_MAILTO' => $meta['email'],
             'EASE_LOGGER' => empty($meta['email']) ? 'syslog' : 'syslog|email',
-            'PATH' => \Ease\Functions::cfg('PATH', '/usr/bin:/usr/local/bin')
+            'PATH' => \Ease\Shared::cfg('PATH', '/usr/bin:/usr/local/bin')
         ];
 
         foreach (array_merge($meta, $envNames) as $envName => $sqlValue) {

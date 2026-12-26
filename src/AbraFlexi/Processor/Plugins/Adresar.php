@@ -9,5 +9,5 @@ namespace AbraFlexi\Processor\Plugins;
  */
 class Adresar extends \AbraFlexi\Processor\Plugin
 {
-    public $evidence = 'adresar';
+    public ?string $evidence = 'adresar';
 }

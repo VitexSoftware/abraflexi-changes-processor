@@ -14,8 +14,8 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 \Ease\Shared::init(['ABRAFLEXI_URL', 'ABRAFLEXI_LOGIN', 'ABRAFLEXI_PASSWORD', 'ABRAFLEXI_COMPANY', 'DOCUMENTID', 'CHANGEID'], '../.env');
 
-$invoicer = new Plugins\FakturaVydana(\Ease\Functions::cfg('DOCUMENTID'), []);
-if (\Ease\Functions::cfg('APP_DEBUG') == 'True') {
+$invoicer = new Plugins\FakturaVydana(\Ease\Shared::cfg('DOCUMENTID'), []);
+if (\Ease\Shared::cfg('APP_DEBUG') == 'True') {
     $invoicer->logBanner(\Ease\Shared::appName());
 }
 
@@ -25,7 +25,7 @@ if ($subItems) {
     $metar = new Meta();
     foreach ($subItems as $subItem) {
         if ($subItem['typPolozkyK'] == "typPolozky.katalog") {
-            $metar->insertObject(new \AbraFlexi\FakturaVydanaPolozka((int) $subItem['id'], ['autoload' => false]), 'settled', \Ease\Functions::cfg('CHANGEID', 0));
+            $metar->insertObject(new \AbraFlexi\FakturaVydanaPolozka((int) $subItem['id'], ['autoload' => false]), 'settled', \Ease\Shared::cfg('CHANGEID', 0));
         }
     }
 }

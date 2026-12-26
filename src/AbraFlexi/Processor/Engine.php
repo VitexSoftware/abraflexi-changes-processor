@@ -100,7 +100,7 @@ class Engine extends \Ease\SQL\Engine
     public function __construct($options = [])
     {
         parent::__construct(null, $options);
-        $this->debug = \Ease\Functions::cfg('DEBUG');
+        $this->debug = (bool) \Ease\Shared::cfg('DEBUG');
         $this->lockfile = sys_get_temp_dir() . '/webhook.lock';
         $this->locked = $this->locked();
         Plugin::loadClassesInDir(__DIR__ . '/Notify');
@@ -288,7 +288,7 @@ class Engine extends \Ease\SQL\Engine
 
     public function serverurl()
     {
-        return \Ease\Functions::cfg('ABRAFLEXI_URL') . '/c/' . \Ease\Functions::cfg('ABRAFLEXI_COMPANY');
+        return \Ease\Shared::cfg('ABRAFLEXI_URL') . '/c/' . \Ease\Shared::cfg('ABRAFLEXI_COMPANY');
     }
 
     /**
@@ -415,7 +415,7 @@ class Engine extends \Ease\SQL\Engine
             $changesDone = $this->processAbraFlexiChanges($this->changes);
 
             $result = !empty($changesDone);
-        } elseif (\Ease\Functions::cfg('APP_DEBUG')) {
+        } elseif (\Ease\Shared::cfg('APP_DEBUG')) {
             $this->addStatusMessage('No records to process found');
         }
         return $result;

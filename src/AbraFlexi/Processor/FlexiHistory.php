@@ -16,9 +16,9 @@ namespace AbraFlexi\Processor;
  */
 class FlexiHistory extends \Ease\SQL\Engine
 {
-    public $myTable = 'flexihistory';
+    public string $myTable = 'flexihistory';
     public $options = [];
-    public $keyColumn = 'recordid';
+    public string $keyColumn = 'recordid';
 
     /**
      *
@@ -79,7 +79,7 @@ class FlexiHistory extends \Ease\SQL\Engine
             $checkPresence = false;
         }
 
-        $this->abraFlexi->logBanner(\Ease\Functions::cfg('APP_NAME'));
+        $this->abraFlexi->logBanner(\Ease\Shared::cfg('APP_NAME'));
         foreach ($this->getPlugins() as $plugin) {
             $position = 0;
             $plugin->addStatusMessage('Processing: ' . $plugin->getEvidenceURL());

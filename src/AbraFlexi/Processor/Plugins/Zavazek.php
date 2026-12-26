@@ -9,5 +9,5 @@ namespace AbraFlexi\Processor\Plugins;
  */
 class Zavazek extends \AbraFlexi\Processor\Plugin
 {
-    public $evidence = 'zavazek';
+    public ?string $evidence = 'zavazek';
 }

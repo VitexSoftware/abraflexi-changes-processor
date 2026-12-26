@@ -28,22 +28,22 @@ class Mailer extends \Ease\HtmlMailer
         $mailSubject,
         $emailContents = null
     ) {
-        if (\Ease\Functions::cfg('SUPPRESS_EMAILS') == 'true') {
+        if (\Ease\Shared::cfg('SUPPRESS_EMAILS') == 'true') {
             $emailContents = "OriginalTO: " . $emailAddress . "\n\n " . $emailContents;
-            $emailAddress = \Ease\Functions::cfg('EASE_EMAILTO');
+            $emailAddress = \Ease\Shared::cfg('EASE_EMAILTO');
         }
-        if (\Ease\Functions::cfg('SEND_INFO_TO')) {
-            $emailAddress .= ',' . \Ease\Functions::cfg('SEND_INFO_TO');
+        if (\Ease\Shared::cfg('SEND_INFO_TO')) {
+            $emailAddress .= ',' . \Ease\Shared::cfg('SEND_INFO_TO');
         }
         parent::__construct($emailAddress, $mailSubject, $emailContents);
         $this->setMailHeaders([
             'Reply-To' => 'fakturace@spoje.net',
-            'From' => \Ease\Functions::cfg('SEND_MAILS_FROM')
+            'From' => \Ease\Shared::cfg('SEND_MAILS_FROM')
         ]);
     }
 
     public function getSignature()
     {
-        return \Ease\Functions::cfg('SIGNATURE');
+        return \Ease\Shared::cfg('SIGNATURE');
     }
 }

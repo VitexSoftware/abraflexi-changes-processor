@@ -17,7 +17,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 if ($argc > 1) {
     $docId = $argv[1];
 } else {
-    $docId = \Ease\Functions::cfg('DOCUMENTID');
+    $docId = \Ease\Shared::cfg('DOCUMENTID');
 }
 
 // Throw error if no document ID is provided

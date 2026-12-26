@@ -13,7 +13,7 @@ class Banka extends \AbraFlexi\Processor\Plugin
      * What we handle ?
      * @var string
      */
-    public $evidence = 'banka';
+    public ?string $evidence = 'banka';
 
     /**
      * Invoice was created

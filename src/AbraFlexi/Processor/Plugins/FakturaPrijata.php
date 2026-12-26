@@ -33,7 +33,7 @@ class FakturaPrijata extends \AbraFlexi\Processor\Plugin
      *
      * @var string
      */
-    public $evidence = 'faktura-prijata';
+    public ?string $evidence = 'faktura-prijata';
 
     /**
      * Keep History for current object's evidence
@@ -58,7 +58,7 @@ class FakturaPrijata extends \AbraFlexi\Processor\Plugin
             case 'ZAVAZEK':
                 $copyer = new \AbraFlexi\Bricks\Convertor(
                     $this,
-                    new \AbraFlexi\Zavazek(['typDokl' => 'code:' . \Ease\Functions::cfg('OST-ZAVAZEK'), 'stitky' => 'SYSTEM'])
+                    new \AbraFlexi\Zavazek(['typDokl' => 'code:' . \Ease\Shared::cfg('OST-ZAVAZEK'), 'stitky' => 'SYSTEM'])
                 );
 
                 $zavazek = $copyer->conversion();

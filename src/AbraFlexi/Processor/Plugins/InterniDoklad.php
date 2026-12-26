@@ -18,7 +18,7 @@ class InterniDoklad extends \AbraFlexi\Processor\Plugin
      *
      * @var string
      */
-    public $evidence    = 'interni-doklad';
+    public ?string $evidence    = 'interni-doklad';
 
     /**
      * Keep History for current object's evidence

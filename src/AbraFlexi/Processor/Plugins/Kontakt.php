@@ -9,5 +9,5 @@ namespace AbraFlexi\Processor\Plugins;
  */
 class Kontakt extends \AbraFlexi\Processor\Plugin
 {
-    public $evidence = 'kontakt';
+    public ?string $evidence = 'kontakt';
 }

@@ -22,12 +22,12 @@ if (file_exists('../.env')) {
 if ($argc > 1) {
     $docId = $argv[1];
 } else {
-    $docId = \Ease\Functions::cfg('DOCUMENTID');
+    $docId = \Ease\Shared::cfg('DOCUMENTID');
 }
-$subject = \Ease\Functions::cfg('SUBJECT');
+$subject = \Ease\Shared::cfg('SUBJECT');
 
 $engine = new Document($docId, ['evidence' => $subject]);
-if (\Ease\Functions::cfg('APP_DEBUG')) {
+if (\Ease\Shared::cfg('APP_DEBUG')) {
     $engine->logBanner(\Ease\Shared::appName());
 }
 

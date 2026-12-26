@@ -21,7 +21,7 @@ abstract class Plugin extends \AbraFlexi\RW
      * WebHook API operation
      * @var string create|update|delete
      */
-    public $operation = null;
+    public ?string $operation = null;
 
     /**
      * External IDs for current record
@@ -53,7 +53,7 @@ abstract class Plugin extends \AbraFlexi\RW
      *
      * @var string
      */
-    public $sourceId = 0;
+    public ?int $sourceId = 0;
 
     /**
      *
@@ -95,9 +95,9 @@ abstract class Plugin extends \AbraFlexi\RW
      * @param array $options Object Options (company,url,user,password,evidence,
      *                                       prefix,defaultUrlParams,debug)
      */
-    public function setUp($options = [])
+    public function setUp($options = []): bool
     {
-        parent::setUp($options);
+        $result = parent::setUp($options);
         if (isset($options['changeid'])) {
             $this->changeid = $options['changeid'];
         }
@@ -110,6 +110,8 @@ abstract class Plugin extends \AbraFlexi\RW
         if (isset($options['external-ids'])) {
             $this->extids = $options['external-ids'];
         }
+
+        return $result;
     }
 
     /**
@@ -380,10 +382,30 @@ abstract class Plugin extends \AbraFlexi\RW
     {
         $flexiData = is_array($data) ? $this->normalizeArray($data) : [];
         $sqlData = is_array($datb) ? $this->normalizeArray($datb) : [];
-        $diff = \Rogervila\ArrayDiffMultidimensional::compare(
-            $flexiData,
-            $sqlData
-        );
+        return $this->arrayDiffRecursive($flexiData, $sqlData);
+    }
+
+    /**
+     * Values of the first array which are missing or different in the second one
+     */
+    protected function arrayDiffRecursive(array $first, array $second): array
+    {
+        $diff = [];
+
+        foreach ($first as $key => $value) {
+            if (!\array_key_exists($key, $second)) {
+                $diff[$key] = $value;
+            } elseif (\is_array($value) && \is_array($second[$key])) {
+                $nested = $this->arrayDiffRecursive($value, $second[$key]);
+
+                if ($nested) {
+                    $diff[$key] = $nested;
+                }
+            } elseif ($value !== $second[$key]) {
+                $diff[$key] = $value;
+            }
+        }
+
         return $diff;
     }
 

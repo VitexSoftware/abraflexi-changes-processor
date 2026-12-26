@@ -28,14 +28,14 @@ class Api extends CrudApi
     public function __construct()
     {
         $config = new Config([
-            'driver' => Functions::cfg('DB_TYPE'),
-            'address' => Functions::cfg('DB_HOST'),
-            'port' => Functions::cfg('DB_PORT'),
-            'username' => Functions::cfg('DB_USERNAME'),
-            'password' => Functions::cfg('DB_PASSWORD'),
-            'database' => Functions::cfg('DB_DATABASE'),
-            'debug' => boolval(Functions::cfg('DEBUG')),
-            'basePath' => \Ease\Functions::cfg(
+            'driver' => \Ease\Shared::cfg('DB_CONNECTION'),
+            'address' => \Ease\Shared::cfg('DB_HOST'),
+            'port' => \Ease\Shared::cfg('DB_PORT'),
+            'username' => \Ease\Shared::cfg('DB_USERNAME'),
+            'password' => \Ease\Shared::cfg('DB_PASSWORD'),
+            'database' => \Ease\Shared::cfg('DB_DATABASE'),
+            'debug' => boolval(\Ease\Shared::cfg('DEBUG')),
+            'basePath' => \Ease\Shared::cfg(
                 'BASEPATH',
                 '/EASE/abraflexi-changes-processor/www/'
             )  // parse_url(\Ease\WebPage::phpSelf(),PHP_URL_PATH)

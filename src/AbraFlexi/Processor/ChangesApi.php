@@ -20,7 +20,7 @@ class ChangesApi extends Engine
      *
      * @var string
      */
-    public $myTable = 'changesapi';
+    public string $myTable = 'changesapi';
 
     /**
      * Register new data source
@@ -60,6 +60,6 @@ class ChangesApi extends Engine
      */
     public function sourceUri()
     {
-        return \Ease\Functions::cfg('ABRAFLEXI_URL') . '/c/' . \Ease\Functions::cfg('ABRAFLEXI_COMPANY');
+        return \Ease\Shared::cfg('ABRAFLEXI_URL') . '/c/' . \Ease\Shared::cfg('ABRAFLEXI_COMPANY');
     }
 }

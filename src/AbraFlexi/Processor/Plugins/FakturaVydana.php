@@ -32,7 +32,7 @@ class FakturaVydana extends Plugin
      * Evidence used
      * @var string
      */
-    public $evidence = 'faktura-vydana';
+    public ?string $evidence = 'faktura-vydana';
 
     /**
      * Keep History for current object's evidence

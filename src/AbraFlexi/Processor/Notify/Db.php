@@ -26,7 +26,7 @@ namespace AbraFlexi\Processor\Notify;
  */
 class Db extends \Ease\SQL\Engine implements Notifier
 {
-    public $myTable = 'meta';
+    public string $myTable = 'meta';
 
     /**
      * Save record into meta table
